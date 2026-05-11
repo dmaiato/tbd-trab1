@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Buscar por Autor</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand navbar-dark bg-dark sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="/">Catálogo de Livros</a>
+        <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="/">Início</a></li>
+            <li class="nav-item"><a class="nav-link" href="/jdbc/livros">JDBC</a></li>
+            <li class="nav-item"><a class="nav-link" href="/jpa/livros">JPA</a></li>
+            <li class="nav-item"><a class="nav-link active" href="/jpa/livros/buscar">Buscar</a></li>
+            <li class="nav-item"><a class="nav-link" href="/cache/livros">Cache</a></li>
+            <li class="nav-item"><a class="nav-link" href="/desempenho">Desempenho</a></li>
+        </ul>
+    </div>
+</nav>
+<div class="container mt-5">
+    <h1>Buscar Livros por Autor</h1>
+    <form action="/jpa/livros/buscar" method="get" class="row g-3 mt-3 mb-4">
+        <div class="col-auto">
+            <input type="text" name="autor" class="form-control" placeholder="Digite o nome do autor" th:value="${param.autor}">
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-primary">Buscar</button>
+        </div>
+    </form>
+
+    <div th:if="${livros != null}">
+        <p class="text-muted">
+            <span th:text="${#lists.size(livros)}">0</span> resultado(s) para: <strong th:text="${param.autor}">autor</strong>
+        </p>
+        <table class="table table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Título</th>
+                    <th>Autor</th>
+                    <th>Ano</th>
+                    <th>Categoria</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="livro : ${livros}">
+                    <td th:text="${livro.id}">1</td>
+                    <td th:text="${livro.titulo}">Título</td>
+                    <td th:text="${livro.autor}">Autor</td>
+                    <td th:text="${livro.anoPublicacao}">2000</td>
+                    <td th:text="${livro.categoria}">Categoria</td>
+                </tr>
+            </tbody>
+        </table>
+        <p th:if="${#lists.isEmpty(livros)}" class="text-muted">Nenhum livro encontrado para este autor.</p>
+    </div>
+</div>
+</body>
+</html>
